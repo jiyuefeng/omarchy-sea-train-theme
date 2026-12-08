@@ -29,7 +29,7 @@ omarchy theme set sea-train
 ### 包含
 
 - `colors.toml`：终端（Alacritty、Kitty、Ghostty、Foot）、Neovim、VS Code、Helix、btop、Hyprland 边框、omarchy-shell、Qt 应用等配色都由它生成。
-- `backgrounds/`：20 个背景，其中 2 个循环视频、18 张 1920×1080 剧照。
+- `backgrounds/`：28 个背景，其中 2 个循环视频、26 张 1920×1080 剧照。
 - 没有需要手动执行的脚本，克隆后即可使用。
 
 ### 动态壁纸
@@ -65,6 +65,16 @@ owe resume     # 继续
 | 18 | 夜山列车 | `backgrounds/18-night-mountains.jpg` |
 | 19 | 水上小屋 | `backgrounds/19-house-on-water.jpg` |
 | 20 | 水下铁轨 | `backgrounds/20-tracks-underwater.jpg` |
+| 21 | 海上木盆 | `backgrounds/21-sea-tub.jpg` |
+| 22 | 黄昏列车（静帧） | `backgrounds/22-sea-train-dusk.jpg` |
+| 23 | 无脸男·水下铁轨 | `backgrounds/23-no-face-tracks.jpg` |
+| 24 | 白龙过海 | `backgrounds/24-haku-over-sea.jpg` |
+| 25 | 白龙·红桥夜 | `backgrounds/25-haku-bridge-night.jpg` |
+| 26 | 煤球精灵 | `backgrounds/26-soot-sprites.jpg` |
+| 27 | 千寻·油屋外墙 | `backgrounds/27-chihiro-wall.jpg` |
+| 28 | 千寻·水下 | `backgrounds/28-chihiro-underwater.jpg` |
+
+05、07、17 和 21–28 使用吉卜力官网 frame 画廊的官方剧照，来源：[ghibli.jp/works/chihiro/#frame](https://www.ghibli.jp/works/chihiro/#frame)。
 
 ![油屋倒影](backgrounds/06-bathhouse-reflection.jpg)
 ![窗边看海](backgrounds/08-window-sea.jpg)
@@ -75,7 +85,7 @@ owe resume     # 继续
 
 ### 版权
 
-配色、配置与脚本以 MIT 发布。所有《千与千寻》剧照与视频片段版权归 © 2001 Studio Ghibli / KADOKAWA / Nippon Television / Dentsu / Toho 所有，仅限个人、非商业使用。若你是版权方并希望移除其中的素材，请开一个 issue。若要重新分发这些画面，请先取得权利方许可。
+配色、配置与脚本以 MIT 发布。所有《千与千寻》剧照与视频片段版权归 © 2001 Studio Ghibli / KADOKAWA / Nippon Television / Dentsu / Toho 所有，仅限个人、非商业使用。官方剧照来自 [吉卜力官网 frame 画廊](https://www.ghibli.jp/works/chihiro/#frame)，按其使用条款仅限个人欣赏。若你是版权方并希望移除其中的素材，请开一个 issue。若要重新分发这些画面，请先取得权利方许可。
 
 ---
 
@@ -98,7 +108,7 @@ Requires Omarchy 4 (Quattro) or newer.
 ### What's included
 
 - `colors.toml` generates the colors for the terminals (Alacritty, Kitty, Ghostty, Foot), Neovim, VS Code, Helix, btop, Hyprland borders, the omarchy-shell surfaces, Qt apps, and the rest.
-- `backgrounds/` holds 20 backgrounds: two looping videos and eighteen 1920×1080 stills.
+- `backgrounds/` holds 28 backgrounds: two looping videos and twenty-six 1920×1080 stills.
 - No scripts to run; cloning the theme is enough.
 
 ### Animated wallpapers
@@ -112,8 +122,8 @@ owe resume     # resume
 
 ### Wallpapers
 
-The full list is in the table above; `omarchy theme bg next` cycles through them in order.
+The full list is in the table above; `omarchy theme bg next` cycles through them in order. Frames 05, 07, 17 and 21–28 use official stills from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame).
 
 ### Credits and license
 
-The palette, configuration and scripts are MIT licensed. Every Spirited Away still and clip is © 2001 Studio Ghibli / KADOKAWA / Nippon Television / Dentsu / Toho and is included for personal, non-commercial use only. If you are a rights holder and want an asset removed, please open an issue. Redistributing the film frames requires permission from the rights holders.
+The palette, configuration and scripts are MIT licensed. Every Spirited Away still and clip is © 2001 Studio Ghibli / KADOKAWA / Nippon Television / Dentsu / Toho and is included for personal, non-commercial use only. The official stills come from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame) and are used under its personal-use terms. If you are a rights holder and want an asset removed, please open an issue. Redistributing the film frames requires permission from the rights holders.
