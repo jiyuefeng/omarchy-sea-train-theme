@@ -34,7 +34,7 @@ omarchy theme set sea-train
 
 ### 动态壁纸
 
-`01-sea-train-4k.mp4` 是 7.4 秒的黄昏海面循环，`02-sea-train-day-4k.mp4` 是 14.3 秒的白天横移（放慢到 0.56×）。两者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。01、02 视频与 03、19、20、22 静图从 2160p 源重制。
+`01-sea-train-4k.mp4` 是 7.4 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×）。两者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。01 视频与 03、19、20、22 静图从 2160p 源重制；02 保留 1080p 源的慢速版本，运动更自然。
 
 ```bash
 owe pause      # 暂停
@@ -46,7 +46,7 @@ owe resume     # 继续
 | # | 名称 | 文件 |
 | --- | --- | --- |
 | 01 | 黄昏列车（视频） | `backgrounds/01-sea-train-4k.mp4` |
-| 02 | 白天横向列车（视频） | `backgrounds/02-sea-train-day-4k.mp4` |
+| 02 | 白天横向列车（视频） | `backgrounds/02-sea-train-day-slow.mp4` |
 | 03 | 车厢内 | `backgrounds/03-train-car.jpg` |
 | 04 | 白龙夜 | `backgrounds/04-haku-night.jpg` |
 | 05 | 无脸男·桥 | `backgrounds/05-no-face-bridge.jpg` |
@@ -113,7 +113,7 @@ Requires Omarchy 4 (Quattro) or newer.
 
 ### Animated wallpapers
 
-`01-sea-train-4k.mp4` is a 7.4-second loop of the sea at dusk, and `02-sea-train-day-4k.mp4` is a 14.3-second horizontal crossing slowed to 0.56×. Both play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. The two videos and stills 03, 19, 20 and 22 are remastered from a 2160p source.
+`01-sea-train-4k.mp4` is a 7.4-second loop of the sea at dusk, and `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×. Both play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. Video 01 and stills 03, 19, 20 and 22 are remastered from a 2160p source; 02 keeps the smoother 1080p slow-motion cut.
 
 ```bash
 owe pause      # pause
