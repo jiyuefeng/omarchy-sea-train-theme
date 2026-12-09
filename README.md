@@ -34,7 +34,7 @@ omarchy theme set sea-train
 
 ### 动态壁纸
 
-`01-sea-train-4k.mp4` 是 7.4 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×）。两者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。01 视频与 03、06、08–16、18、19、20、22 静图从 2160p 源重制；05、07、17、21、23–28 是吉卜力官方 1920 剧照；04 为 4020px 静图；02 保留 1080p 慢速版，运动更自然。
+`01-sea-train-hd2.mp4` 是 7.0 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×）。两者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。03 来自 4020px 高清图；05、07、17、21、23–28 是吉卜力官方 1920 剧照；其余静图来自 1080p 正片。2160p HFR 源经对比确认是上采样，清晰度反而不如原生 1080p，所以没有采用。
 
 ```bash
 owe pause      # 暂停
@@ -45,7 +45,7 @@ owe resume     # 继续
 
 | # | 名称 | 文件 |
 | --- | --- | --- |
-| 01 | 黄昏列车（视频） | `backgrounds/01-sea-train-4k.mp4` |
+| 01 | 黄昏列车（视频） | `backgrounds/01-sea-train-hd2.mp4` |
 | 02 | 白天横向列车（视频） | `backgrounds/02-sea-train-day-slow.mp4` |
 | 03 | 车厢内 | `backgrounds/03-train-car.jpg` |
 | 04 | 白龙夜 | `backgrounds/04-haku-night.jpg` |
@@ -113,7 +113,7 @@ Requires Omarchy 4 (Quattro) or newer.
 
 ### Animated wallpapers
 
-`01-sea-train-4k.mp4` is a 7.4-second loop of the sea at dusk, and `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×. Both play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. Video 01 and stills 03, 06, 08–16, 18, 19, 20 and 22 are remastered from a 2160p source; 05, 07, 17, 21 and 23–28 are official 1920 Ghibli stills; 04 is a 4020px still; 02 keeps the smoother 1080p slow-motion cut.
+`01-sea-train-hd2.mp4` is a 7.0-second loop of the sea at dusk, and `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×. Both play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. 03 comes from a 4020px still; 05, 07, 17, 21 and 23–28 are official 1920 Ghibli stills; the rest are 1080p film frames. The 2160p HFR source turned out to be an upscale that looked softer than native 1080p, so it is not used.
 
 ```bash
 owe pause      # pause
