@@ -1,7 +1,11 @@
 # Soot Sprites
 
-Click-through overlay that lets the Susuwatari in the `12-soot-sprites.jpg`
-wallpaper stroll around, blink and settle.
+Click-through overlay that lets the Susuwatari of the Sea Train theme stroll
+around, blink and settle.
+
+It activates on the user background `12-soot-sprites-live.jpg` (created by the
+theme's `install.sh`), never on `12-soot-sprites.jpg` itself, because that one
+plays the baked `loops/12-soot-sprites.mp4` video instead.
 
 ## How it is built
 
