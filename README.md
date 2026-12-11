@@ -29,12 +29,12 @@ omarchy theme set sea-train
 ### 包含
 
 - `colors.toml`：终端（Alacritty、Kitty、Ghostty、Foot）、Neovim、VS Code、Helix、btop、Hyprland 边框、omarchy-shell、Qt 应用等配色都由它生成。
-- `backgrounds/`：28 个背景，其中 2 个循环视频、26 张 1920×1080 剧照。
-- 没有需要手动执行的脚本，克隆后即可使用。
+- `backgrounds/`：15 个背景，其中 3 个循环视频、12 张 1920×1080 剧照。
+- 常规使用不需要跑脚本；想要可交互的煤球行走版，再执行一次 `./install.sh`（见下）。
 
 ### 动态壁纸
 
-`01-sea-train-hd2.mp4` 是 7.0 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×）。两者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。03 来自 4020px 高清图；05、07、17、21、23–28 是吉卜力官方 1920 剧照；其余静图来自 1080p 正片。2160p HFR 源经对比确认是上采样，清晰度反而不如原生 1080p，所以没有采用。
+`01-sea-train-hd2.mp4` 是 7.0 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×），`29-soot-live.mp4` 是 60 秒无缝循环：把 26 号里的煤球拆出来，20 只在地板上走来走去、随机眨眼，其余烘进底板；每只的运动周期和眨眼周期都整除 60 秒，所以接缝不跳。三者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。03 来自 4020px 高清图；26–28 是吉卜力官方 1920 剧照；其余静图来自 1080p 正片。2160p HFR 源经对比确认是上采样，清晰度反而不如原生 1080p，所以没有采用。
 
 ```bash
 owe pause      # 暂停
@@ -49,39 +49,33 @@ owe resume     # 继续
 | 02 | 白天横向列车（视频） | `backgrounds/02-sea-train-day-slow.mp4` |
 | 03 | 车厢内 | `backgrounds/03-train-car.jpg` |
 | 04 | 白龙夜 | `backgrounds/04-haku-night.jpg` |
-| 05 | 无脸男·桥 | `backgrounds/05-no-face-bridge.jpg` |
-| 06 | 油屋倒影 | `backgrounds/06-bathhouse-reflection.jpg` |
-| 07 | 油屋外墙夜 | `backgrounds/07-bathhouse-exterior-night.jpg` |
-| 08 | 窗边看海 | `backgrounds/08-window-sea.jpg` |
-| 09 | 海中的无脸男 | `backgrounds/09-sea-no-face.jpg` |
-| 10 | 海堤与铁轨 | `backgrounds/10-sea-tracks.jpg` |
-| 11 | 长站台 | `backgrounds/11-platform.jpg` |
 | 12 | 绿色山坡 | `backgrounds/12-green-hill.jpg` |
 | 13 | 云中白龙 | `backgrounds/13-sky-dragon.jpg` |
-| 14 | 红桥与天空 | `backgrounds/14-red-bridge-sky.jpg` |
-| 15 | 油屋入口 | `backgrounds/15-entrance.jpg` |
-| 16 | 雨中油屋 | `backgrounds/16-rain-bathhouse.jpg` |
-| 17 | 街道 | `backgrounds/17-street.jpg` |
-| 18 | 夜山列车 | `backgrounds/18-night-mountains.jpg` |
 | 19 | 水上小屋 | `backgrounds/19-house-on-water.jpg` |
 | 20 | 水下铁轨 | `backgrounds/20-tracks-underwater.jpg` |
-| 21 | 海上木盆 | `backgrounds/21-sea-tub.jpg` |
 | 22 | 黄昏列车（静帧） | `backgrounds/22-sea-train-dusk.jpg` |
-| 23 | 无脸男·水下铁轨 | `backgrounds/23-no-face-tracks.jpg` |
 | 24 | 白龙过海 | `backgrounds/24-haku-over-sea.jpg` |
 | 25 | 白龙·红桥夜 | `backgrounds/25-haku-bridge-night.jpg` |
 | 26 | 煤球精灵 | `backgrounds/26-soot-sprites.jpg` |
 | 27 | 千寻·油屋外墙 | `backgrounds/27-chihiro-wall.jpg` |
 | 28 | 千寻·水下 | `backgrounds/28-chihiro-underwater.jpg` |
+| 29 | 煤球行走（视频，60s 循环） | `backgrounds/29-soot-live.mp4` |
 
-05、07、17 和 21–28 使用吉卜力官网 frame 画廊的官方剧照，来源：[ghibli.jp/works/chihiro/#frame](https://www.ghibli.jp/works/chihiro/#frame)。
+26–28 使用吉卜力官网 frame 画廊的官方剧照；03 来自 4020px 高清图；其余静图来自 1080p 正片。来源：[ghibli.jp/works/chihiro/#frame](https://www.ghibli.jp/works/chihiro/#frame)。
 
-![油屋倒影](backgrounds/06-bathhouse-reflection.jpg)
-![窗边看海](backgrounds/08-window-sea.jpg)
-![海中的无脸男](backgrounds/09-sea-no-face.jpg)
 ![绿色山坡](backgrounds/12-green-hill.jpg)
 
 用 `omarchy theme bg next` 可以按顺序切换。
+
+### 煤球行走（可选 live 版）
+
+视频版不需要安装任何东西。如果想要由 shell 实时驱动、可随时开关的版本（5 fps，约 5% 单核；全屏时暂停），执行：
+
+```bash
+./install.sh
+```
+
+它会把 `plugin/perrone.soot-sprites` 复制到 `~/.config/omarchy/plugins/`、启用并重启 shell。只有当前背景是 `26-soot-sprites.jpg` 时才会出现，用背景切换器切过去即可。关闭：`omarchy plugin disable perrone.soot-sprites`。
 
 ### 版权
 
@@ -108,12 +102,12 @@ Requires Omarchy 4 (Quattro) or newer.
 ### What's included
 
 - `colors.toml` generates the colors for the terminals (Alacritty, Kitty, Ghostty, Foot), Neovim, VS Code, Helix, btop, Hyprland borders, the omarchy-shell surfaces, Qt apps, and the rest.
-- `backgrounds/` holds 28 backgrounds: two looping videos and twenty-six 1920×1080 stills.
-- No scripts to run; cloning the theme is enough.
+- `backgrounds/` holds 15 backgrounds: three looping videos and twelve 1920×1080 stills.
+- Nothing to run for normal use; `./install.sh` is optional and adds the live, interactive soot-sprite overlay.
 
 ### Animated wallpapers
 
-`01-sea-train-hd2.mp4` is a 7.0-second loop of the sea at dusk, and `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×. Both play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. 03 comes from a 4020px still; 05, 07, 17, 21 and 23–28 are official 1920 Ghibli stills; the rest are 1080p film frames. The 2160p HFR source turned out to be an upscale that looked softer than native 1080p, so it is not used.
+`01-sea-train-hd2.mp4` is a 7.0-second loop of the sea at dusk, `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×, and `29-soot-live.mp4` is a 60-second seamless loop of the soot sprites cut out of frame 26: twenty of them stroll and blink while the rest stay baked into the floor plate; every walk and blink cycle divides 60s, so the loop does not jump. All three play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. 03 comes from a 4020px still; 26–28 are official 1920 Ghibli stills; the rest are 1080p film frames. The 2160p HFR source turned out to be an upscale that looked softer than native 1080p, so it is not used.
 
 ```bash
 owe pause      # pause
@@ -122,7 +116,17 @@ owe resume     # resume
 
 ### Wallpapers
 
-The full list is in the table above; `omarchy theme bg next` cycles through them in order. Frames 05, 07, 17 and 21–28 use official stills from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame).
+The full list is in the table above; `omarchy theme bg next` cycles through them in order. Frames 26–28 use official stills from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame).
+
+### Optional: the live soot overlay
+
+The video needs nothing. For the shell-driven version (5 fps, about 5% of one core, pauses behind fullscreen windows), run:
+
+```bash
+./install.sh
+```
+
+It copies `plugin/perrone.soot-sprites` into `~/.config/omarchy/plugins/`, enables it and restarts the shell. It only appears while `26-soot-sprites.jpg` is the active background. Remove it with `omarchy plugin disable perrone.soot-sprites`.
 
 ### Credits and license
 

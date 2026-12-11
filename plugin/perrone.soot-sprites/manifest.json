@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "perrone.soot-sprites",
+  "name": "Soot Sprites",
+  "version": "0.2.0",
+  "author": "perrone",
+  "description": "Walking Susuwatari layered over the desktop wallpaper",
+  "kinds": [
+    "service"
+  ],
+  "entryPoints": {
+    "service": "Service.qml"
+  }
+}
