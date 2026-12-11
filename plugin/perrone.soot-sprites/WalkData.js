@@ -22,6 +22,16 @@ var walkers = [
   {"src": "assets/walk/27.png", "x": 1117, "y": 899, "w": 119, "h": 158, "seedX": 1153, "seedY": 1016, "bodyR": 29.2, "blinkPeriod": 4.07, "blinkPhase": 4.49, "walkSpeed": 10.0, "restMin": 10.8, "restMax": 31.1, "walkMin": 34.0, "walkMax": 54.0, "hopPhase": 2.989, "eyes": []},
   {"src": "assets/walk/28.png", "x": 194, "y": 7, "w": 97, "h": 67, "seedX": 252, "seedY": 38, "bodyR": 27.6, "blinkPeriod": 7.94, "blinkPhase": 0.03, "walkSpeed": 9.4, "restMin": 15.4, "restMax": 23.3, "walkMin": 31.0, "walkMax": 78.0, "hopPhase": 1.59, "eyes": []},
 ]
+var staticBodies = [
+  {"x": 1029, "y": 262, "r": 82.3},
+  {"x": 849, "y": 690, "r": 82.0},
+  {"x": 366, "y": 406, "r": 81.9},
+  {"x": 1205, "y": 360, "r": 81.2},
+  {"x": 563, "y": 903, "r": 80.1},
+  {"x": 301, "y": 556, "r": 79.9},
+  {"x": 731, "y": 899, "r": 76.1},
+  {"x": 957, "y": 708, "r": 34.2},
+]
 var staticEyes = [
   {"x": 1077, "y": 226, "w": 23, "h": 44, "period": 7.72, "phase": 0.75},
   {"x": 1036, "y": 249, "w": 36, "h": 54, "period": 7.72, "phase": 0.75},

@@ -20,6 +20,17 @@ Item {
   readonly property bool active: currentBackground.endsWith("soot-sprites-live.jpg")
   property string currentBackground: ""
   property real clock: 0
+  // Body-centre x per walker, shared so they can avoid each other.
+  property var walkX: []
+
+  function setX(i, v) {
+    if (!walkX || walkX.length !== WalkData.walkers.length) {
+      var a = []
+      for (var k = 0; k < WalkData.walkers.length; k++) a.push(WalkData.walkers[k].x)
+      walkX = a
+    }
+    walkX[i] = v
+  }
 
   readonly property bool covered: {
     var list = Hyprland.toplevels.values
@@ -102,6 +113,7 @@ Item {
         Item {
           id: spr
           required property var modelData
+          required property int index
 
           property real posX: modelData.x
           property bool walking: false
@@ -115,10 +127,43 @@ Item {
 
           z: modelData.seedY
 
-          x: originX + posX * fit
+          // Facing left used to be a negative xScale, which pushed the mirrored
+          // pixels outside the item's geometry and left them undamaged (a hard
+          // vertical cut). Mirror the texture in place instead and shift the
+          // item so the body still turns around the same point.
+          readonly property real seedOff: modelData.seedX - modelData.x
+          readonly property bool flipped: dir < 0
+          readonly property real shift: flipped ? seedOff * 2 - modelData.w : 0
+
+          x: originX + (posX + shift) * fit
           y: originY + modelData.y * fit
           width: modelData.w * fit
           height: modelData.h * fit
+
+          Component.onCompleted: root.setX(index, posX)
+
+          function blocked(nx, me) {
+            var cx = nx + seedOff
+            var cy = modelData.seedY
+            var rr, dx, dy, w
+            for (var i = 0; i < WalkData.walkers.length; i++) {
+              if (i === me) continue
+              w = WalkData.walkers[i]
+              var ox = (root.walkX.length > i ? root.walkX[i] : w.x) + (w.seedX - w.x)
+              dx = cx - ox
+              dy = cy - w.seedY
+              rr = modelData.bodyR + w.bodyR + 10
+              if (dx * dx + dy * dy < rr * rr) return true
+            }
+            for (var j = 0; j < WalkData.staticBodies.length; j++) {
+              var b = WalkData.staticBodies[j]
+              dx = cx - b.x
+              dy = cy - b.y
+              rr = modelData.bodyR + b.r + 8
+              if (dx * dx + dy * dy < rr * rr) return true
+            }
+            return false
+          }
 
           function clampX(v) {
             var lo = Math.max(6, modelData.x - 140)
@@ -129,6 +174,12 @@ Item {
           function walkStep(dt) {
             if (walking) {
               var nx = posX + dir * modelData.walkSpeed * dt
+              if (blocked(nx, index)) {
+                walking = false
+                lean = 0
+                nextAt = root.clock + 2 + Math.random() * 5
+                return
+              }
               if ((dir > 0 && nx >= targetX) || (dir < 0 && nx <= targetX)) {
                 posX = targetX
                 walking = false
@@ -137,6 +188,7 @@ Item {
                   + Math.random() * (modelData.restMax - modelData.restMin)
               } else {
                 posX = nx
+                root.setX(index, posX)
               }
             } else if (root.clock >= nextAt) {
               var d = Math.random() < 0.5 ? -1 : 1
@@ -166,7 +218,7 @@ Item {
             visible: modelData.bodyR > 3
             readonly property real sw: Math.max(36, modelData.bodyR * 3.1)
             readonly property real sh: Math.max(16, modelData.bodyR * 1.25)
-            x: ((modelData.seedX - modelData.x) - sw / 2) * fit
+            x: ((spr.flipped ? spr.modelData.w - spr.seedOff : spr.seedOff) - sw / 2) * fit
             y: ((modelData.seedY + modelData.bodyR + 2 - modelData.y) - sh / 2) * fit
             width: sw * fit
             height: sh * fit
@@ -182,13 +234,13 @@ Item {
 
             transform: [
               Scale {
-                origin.x: (spr.modelData.seedX - spr.modelData.x) * fit
+                origin.x: (spr.flipped ? spr.modelData.w - spr.seedOff : spr.seedOff) * fit
                 origin.y: body.height
-                xScale: spr.dir * (1 + (spr.walking ? 0.006 * Math.sin(root.clock * 7) : 0))
+                xScale: 1 + (spr.walking ? 0.006 * Math.sin(root.clock * 7) : 0)
                 yScale: 1 + (spr.walking ? 0.008 * Math.sin(root.clock * 7 + spr.modelData.hopPhase) : 0)
               },
               Rotation {
-                origin.x: (spr.modelData.seedX - spr.modelData.x) * fit
+                origin.x: (spr.flipped ? spr.modelData.w - spr.seedOff : spr.seedOff) * fit
                 origin.y: body.height
                 angle: spr.lean
               }
@@ -197,6 +249,7 @@ Item {
             Image {
               anchors.fill: parent
               source: Qt.resolvedUrl(spr.modelData.src)
+              mirror: spr.flipped
               smooth: true
               cache: true
             }
@@ -207,7 +260,7 @@ Item {
               Rectangle {
                 required property var modelData
 
-                x: modelData.x * fit
+                x: (spr.flipped ? spr.modelData.w - modelData.x - modelData.w : modelData.x) * fit
                 y: modelData.y * fit
                 width: modelData.w * fit
                 height: modelData.h * fit
