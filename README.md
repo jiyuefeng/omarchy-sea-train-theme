@@ -34,7 +34,7 @@ omarchy theme set sea-train
 
 ### 动态壁纸
 
-`01-sea-train-hd2.mp4` 是 7.0 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×），`29-soot-live.mp4` 是 60 秒无缝循环：把 26 号里的煤球拆出来，20 只在地板上走来走去、随机眨眼，其余烘进底板；每只的运动周期和眨眼周期都整除 60 秒，所以接缝不跳。三者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。03 来自 4020px 高清图；26–28 是吉卜力官方 1920 剧照；其余静图来自 1080p 正片。2160p HFR 源经对比确认是上采样，清晰度反而不如原生 1080p，所以没有采用。
+`01-sea-train-hd2.mp4` 是 7.0 秒的黄昏海面循环，`02-sea-train-day-slow.mp4` 是 11.6 秒的白天横移（放慢到 0.56×），`15-soot-live.mp4` 是 60 秒无缝循环：把 12 号里的煤球拆出来，20 只在地板上走来走去、随机眨眼，其余烘进底板；每只的运动周期和眨眼周期都整除 60 秒，所以接缝不跳。三者都由 OWE 播放：全屏窗口时自动暂停，电池下默认继续播放。03 来自 4020px 高清图；12–14 是吉卜力官方 1920 剧照；其余静图来自 1080p 正片。2160p HFR 源经对比确认是上采样，清晰度反而不如原生 1080p，所以没有采用。
 
 ```bash
 owe pause      # 暂停
@@ -49,21 +49,21 @@ owe resume     # 继续
 | 02 | 白天横向列车（视频） | `backgrounds/02-sea-train-day-slow.mp4` |
 | 03 | 车厢内 | `backgrounds/03-train-car.jpg` |
 | 04 | 白龙夜 | `backgrounds/04-haku-night.jpg` |
-| 12 | 绿色山坡 | `backgrounds/12-green-hill.jpg` |
-| 13 | 云中白龙 | `backgrounds/13-sky-dragon.jpg` |
-| 19 | 水上小屋 | `backgrounds/19-house-on-water.jpg` |
-| 20 | 水下铁轨 | `backgrounds/20-tracks-underwater.jpg` |
-| 22 | 黄昏列车（静帧） | `backgrounds/22-sea-train-dusk.jpg` |
-| 24 | 白龙过海 | `backgrounds/24-haku-over-sea.jpg` |
-| 25 | 白龙·红桥夜 | `backgrounds/25-haku-bridge-night.jpg` |
-| 26 | 煤球精灵 | `backgrounds/26-soot-sprites.jpg` |
-| 27 | 千寻·油屋外墙 | `backgrounds/27-chihiro-wall.jpg` |
-| 28 | 千寻·水下 | `backgrounds/28-chihiro-underwater.jpg` |
-| 29 | 煤球行走（视频，60s 循环） | `backgrounds/29-soot-live.mp4` |
+| 05 | 绿色山坡 | `backgrounds/05-green-hill.jpg` |
+| 06 | 云中白龙 | `backgrounds/06-sky-dragon.jpg` |
+| 07 | 水上小屋 | `backgrounds/07-house-on-water.jpg` |
+| 08 | 水下铁轨 | `backgrounds/08-tracks-underwater.jpg` |
+| 09 | 黄昏列车（静帧） | `backgrounds/09-sea-train-dusk.jpg` |
+| 10 | 白龙过海 | `backgrounds/10-haku-over-sea.jpg` |
+| 11 | 白龙·红桥夜 | `backgrounds/11-haku-bridge-night.jpg` |
+| 12 | 煤球精灵 | `backgrounds/12-soot-sprites.jpg` |
+| 13 | 千寻·油屋外墙 | `backgrounds/13-chihiro-wall.jpg` |
+| 14 | 千寻·水下 | `backgrounds/14-chihiro-underwater.jpg` |
+| 15 | 煤球行走（视频，60s 循环） | `backgrounds/15-soot-live.mp4` |
 
-26–28 使用吉卜力官网 frame 画廊的官方剧照；03 来自 4020px 高清图；其余静图来自 1080p 正片。来源：[ghibli.jp/works/chihiro/#frame](https://www.ghibli.jp/works/chihiro/#frame)。
+12–14 使用吉卜力官网 frame 画廊的官方剧照；03 来自 4020px 高清图；其余静图来自 1080p 正片。来源：[ghibli.jp/works/chihiro/#frame](https://www.ghibli.jp/works/chihiro/#frame)。
 
-![绿色山坡](backgrounds/12-green-hill.jpg)
+![绿色山坡](backgrounds/05-green-hill.jpg)
 
 用 `omarchy theme bg next` 可以按顺序切换。
 
@@ -75,7 +75,7 @@ owe resume     # 继续
 ./install.sh
 ```
 
-它会把 `plugin/perrone.soot-sprites` 复制到 `~/.config/omarchy/plugins/`、启用并重启 shell。只有当前背景是 `26-soot-sprites.jpg` 时才会出现，用背景切换器切过去即可。关闭：`omarchy plugin disable perrone.soot-sprites`。
+它会把 `plugin/perrone.soot-sprites` 复制到 `~/.config/omarchy/plugins/`、启用并重启 shell。只有当前背景是 `12-soot-sprites.jpg` 时才会出现，用背景切换器切过去即可。关闭：`omarchy plugin disable perrone.soot-sprites`。
 
 ### 版权
 
@@ -107,7 +107,7 @@ Requires Omarchy 4 (Quattro) or newer.
 
 ### Animated wallpapers
 
-`01-sea-train-hd2.mp4` is a 7.0-second loop of the sea at dusk, `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×, and `29-soot-live.mp4` is a 60-second seamless loop of the soot sprites cut out of frame 26: twenty of them stroll and blink while the rest stay baked into the floor plate; every walk and blink cycle divides 60s, so the loop does not jump. All three play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. 03 comes from a 4020px still; 26–28 are official 1920 Ghibli stills; the rest are 1080p film frames. The 2160p HFR source turned out to be an upscale that looked softer than native 1080p, so it is not used.
+`01-sea-train-hd2.mp4` is a 7.0-second loop of the sea at dusk, `02-sea-train-day-slow.mp4` is an 11.6-second horizontal crossing slowed to 0.56×, and `15-soot-live.mp4` is a 60-second seamless loop of the soot sprites cut out of frame 12: twenty of them stroll and blink while the rest stay baked into the floor plate; every walk and blink cycle divides 60s, so the loop does not jump. All three play through OWE, which pauses video when a fullscreen window is shown and keeps playing on battery by default. 03 comes from a 4020px still; 12–14 are official 1920 Ghibli stills; the rest are 1080p film frames. The 2160p HFR source turned out to be an upscale that looked softer than native 1080p, so it is not used.
 
 ```bash
 owe pause      # pause
@@ -116,7 +116,7 @@ owe resume     # resume
 
 ### Wallpapers
 
-The full list is in the table above; `omarchy theme bg next` cycles through them in order. Frames 26–28 use official stills from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame).
+The full list is in the table above; `omarchy theme bg next` cycles through them in order. Frames 12–14 use official stills from the [Ghibli frame gallery](https://www.ghibli.jp/works/chihiro/#frame).
 
 ### Optional: the live soot overlay
 
@@ -126,7 +126,7 @@ The video needs nothing. For the shell-driven version (5 fps, about 5% of one co
 ./install.sh
 ```
 
-It copies `plugin/perrone.soot-sprites` into `~/.config/omarchy/plugins/`, enables it and restarts the shell. It only appears while `26-soot-sprites.jpg` is the active background. Remove it with `omarchy plugin disable perrone.soot-sprites`.
+It copies `plugin/perrone.soot-sprites` into `~/.config/omarchy/plugins/`, enables it and restarts the shell. It only appears while `12-soot-sprites.jpg` is the active background. Remove it with `omarchy plugin disable perrone.soot-sprites`.
 
 ### Credits and license
 

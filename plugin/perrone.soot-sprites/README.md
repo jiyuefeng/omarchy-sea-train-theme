@@ -1,6 +1,6 @@
 # Soot Sprites
 
-Click-through overlay that lets the Susuwatari in the `26-soot-sprites.jpg`
+Click-through overlay that lets the Susuwatari in the `12-soot-sprites.jpg`
 wallpaper stroll around, blink and settle.
 
 ## How it is built
@@ -37,7 +37,7 @@ LaMa model at `~/Work/soot-sprites/models/lama_2048.onnx`.
 cd ~/Work/soot-sprites
 # 1. watershed the artwork into individual sprites (walkers vs baked)
 ~/.venvs/soot/bin/python sprites.py \
-  ~/.local/state/omarchy/current/theme/backgrounds/26-soot-sprites.jpg walk
+  ~/.local/state/omarchy/current/theme/backgrounds/12-soot-sprites.jpg walk
 # 2. inpaint the walkers + shadows out of the floor (about 2 minutes on CPU)
 ~/.venvs/soot/bin/python lama.py
 # 3. package cutouts, plate and animation data into the plugin

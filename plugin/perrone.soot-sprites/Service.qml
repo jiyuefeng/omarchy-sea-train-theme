@@ -17,7 +17,7 @@ Item {
   readonly property string home: Quickshell.env("HOME")
   readonly property string stateDir: home + "/.local/state/omarchy/current"
   readonly property string backgroundLink: stateDir + "/background"
-  readonly property bool active: currentBackground.endsWith("26-soot-sprites.jpg")
+  readonly property bool active: currentBackground.endsWith("soot-sprites.jpg")
   property string currentBackground: ""
   property real clock: 0
 
